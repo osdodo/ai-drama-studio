@@ -1,0 +1,240 @@
+# Model profiles. They describe models; accounts (the accounts table) describe endpoints. Routing candidates = enabled accounts × the models listed in each account.
+# Fill in capability fields only after checking the vendor's docs. Prices default to 0; users override them with their own account prices in models.d/.
+#
+# price.unit: token (value = per million tokens) | image (per image) | second (per second of generated video) | char (per character, voice-over)
+# p50_s: estimated duration (seconds) when there are no stats yet, used for queue estimates.
+# Users can add or override entries in <data_dir>/models.d/*.toml; the same id overrides the built-in entry.
+# Mock model names can take a suffix to inject faults: mock-video-ratelimit / -fail / -reject / -invalid / -quota, using the mock-video profile.
+
+[[model]]
+id = "mock-text"
+family = "mock"
+protocol = "mock"
+capability = "text"
+price = { unit = "token", value = 0.0 }
+
+[[model]]
+id = "mock-image"
+family = "mock"
+protocol = "mock"
+capability = "image"
+max_refs = 3            # optional for image models; without it the adapter's default cap applies
+price = { unit = "image", value = 0.0 }
+
+[[model]]
+id = "mock-tts"
+family = "mock"
+protocol = "mock"
+capability = "tts"
+p50_s = 1
+price = { unit = "char", value = 0.0 }
+
+[[model]]
+id = "mock-video"
+family = "mock"
+protocol = "mock"
+capability = "video"
+modes = ["t2v", "i2v"]
+durations_s = [5, 10]
+aspects = ["16:9", "9:16", "1:1"]
+max_refs = 1
+p50_s = 1
+price = { unit = "second", value = 0.0 }
+quality_prior = { dialogue = 0.5, action = 0.5, camera = 0.5, vfx = 0.5, establishing = 0.5 }
+
+# Character swap: capability = "remake", modes are replace / animate, only the largest durations_s counts (longest reference video in seconds).
+[[model]]
+id = "mock-remake"
+family = "mock"
+protocol = "mock"
+capability = "remake"
+modes = ["replace", "animate"]
+durations_s = [30]
+aspects = ["16:9", "9:16", "1:1", "3:4", "4:3"]
+max_refs = 9
+p50_s = 1
+price = { unit = "second", value = 0.0 }
+quality_prior = { remake = 0.5 }
+
+# OpenAI Videos (Sora) and compatible relays / self-hosted wrappers. Per the OpenAI docs: seconds 4/8/12, size 720x1280 or 1280x720.
+[[model]]
+id = "sora-2"
+family = "sora"
+protocol = "openai_video"
+capability = "video"
+modes = ["t2v", "i2v"]
+durations_s = [4, 8, 12]
+aspects = ["16:9", "9:16"]
+max_refs = 1
+p50_s = 120
+price = { unit = "second", value = 0.0 }
+quality_prior = { dialogue = 0.6, action = 0.6, camera = 0.7, vfx = 0.6, establishing = 0.7 }
+
+# Volcengine Ark Seedance (protocol seedance, base_url e.g. https://ark.cn-beijing.volces.com/api/v3).
+# Per the Ark docs: 4–15 s (2.0) / 4–30 s (2.5); image-to-video follows the first frame's aspect (ratio=adaptive); requested at 720p.
+[[model]]
+id = "doubao-seedance-2-0-260128"
+family = "seedance"
+protocol = "seedance"
+capability = "video"
+modes = ["t2v", "i2v"]
+durations_s = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+aspects = ["16:9", "9:16", "1:1", "3:4", "4:3"]
+max_refs = 1
+p50_s = 120
+price = { unit = "second", value = 0.0 }
+quality_prior = { dialogue = 0.7, action = 0.7, camera = 0.7, vfx = 0.6, establishing = 0.7 }
+
+[[model]]
+id = "doubao-seedance-2-0-fast-260128"
+family = "seedance"
+protocol = "seedance"
+capability = "video"
+modes = ["t2v", "i2v"]
+durations_s = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+aspects = ["16:9", "9:16", "1:1", "3:4", "4:3"]
+max_refs = 1
+p50_s = 60
+price = { unit = "second", value = 0.0 }
+quality_prior = { dialogue = 0.6, action = 0.6, camera = 0.6, vfx = 0.5, establishing = 0.6 }
+
+# KKRICH Seedance 2.0 discount tier (protocol videos_json, base_url https://api.kkrich.ltd/v1). Checked against its docs 2026-11:
+# 4–15 s, 7 aspect ratios, resolution in the model name. Reference images only as public HTTPS links (data: is refused), so text-to-video only for now.
+[[model]]
+id = "sd_2.0_fast_special_720p"
+family = "seedance"
+protocol = "videos_json"
+capability = "video"
+modes = ["t2v"]
+durations_s = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+aspects = ["16:9", "9:16", "1:1", "3:4", "4:3"]
+max_refs = 1
+p50_s = 60
+price = { unit = "second", value = 0.0 }
+quality_prior = { dialogue = 0.6, action = 0.6, camera = 0.6, vfx = 0.5, establishing = 0.6 }
+
+# Kling (protocol kling, base_url e.g. https://api-beijing.klingai.com; a console API key goes in as Bearer).
+# 5/10 s, std mode; image-to-video follows the first frame's aspect.
+[[model]]
+id = "kling-v2-5-turbo"
+family = "kling"
+protocol = "kling"
+capability = "video"
+modes = ["t2v", "i2v"]
+durations_s = [5, 10]
+aspects = ["16:9", "9:16", "1:1"]
+max_refs = 1
+p50_s = 180
+price = { unit = "second", value = 0.0 }
+quality_prior = { dialogue = 0.6, action = 0.7, camera = 0.7, vfx = 0.6, establishing = 0.7 }
+
+# Bailian Wan (protocol wan, base_url e.g. https://dashscope.aliyuncs.com). Image-to-video only; aspect follows the first frame; requested at 720P.
+[[model]]
+id = "wan2.6-i2v-flash"
+family = "wan"
+protocol = "wan"
+capability = "video"
+modes = ["i2v"]
+durations_s = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+aspects = ["16:9", "9:16", "1:1", "3:4", "4:3"]
+max_refs = 1
+p50_s = 120
+price = { unit = "second", value = 0.0 }
+quality_prior = { dialogue = 0.6, action = 0.6, camera = 0.6, vfx = 0.5, establishing = 0.6 }
+
+[[model]]
+id = "wan2.5-i2v-preview"
+family = "wan"
+protocol = "wan"
+capability = "video"
+modes = ["i2v"]
+durations_s = [5, 10]
+aspects = ["16:9", "9:16", "1:1", "3:4", "4:3"]
+max_refs = 1
+p50_s = 180
+price = { unit = "second", value = 0.0 }
+quality_prior = { dialogue = 0.6, action = 0.6, camera = 0.6, vfx = 0.5, establishing = 0.6 }
+
+# Speech needs no profile: any model listed in an "OpenAI speech compatible" service (protocol openai_speech, POST {base}/audio/speech) is used for voice-over.
+
+# Wan video person swap / image animation (protocol wan, native DashScope format; for a relay, set base_url to the part before /api/v1, e.g. https://xxx/qwen).
+# Per the Bailian docs: person image + reference video (2–30 s), no prompt, output follows the reference video, billed per output second; a model name with pro uses wan-pro mode.
+[[model]]
+id = "wan2.2-animate-mix"
+family = "wan"
+protocol = "wan"
+capability = "remake"
+modes = ["replace"]
+durations_s = [30]
+aspects = ["16:9", "9:16", "1:1", "3:4", "4:3"]
+max_refs = 1
+p50_s = 180
+price = { unit = "second", value = 0.0 }
+quality_prior = { remake = 0.6 }
+
+[[model]]
+id = "wan2.2-animate-move"
+family = "wan"
+protocol = "wan"
+capability = "remake"
+modes = ["animate"]
+durations_s = [30]
+aspects = ["16:9", "9:16", "1:1", "3:4", "4:3"]
+max_refs = 1
+p50_s = 180
+price = { unit = "second", value = 0.0 }
+quality_prior = { remake = 0.6 }
+
+# JSON video-task relays (protocol videos_json, e.g. Tokvi: base_url https://tokvi.net/v1). POST {base}/videos takes JSON:
+# seconds, resolution (480P/720P/1080P, H3 fixed at 768P), ratio, image; GET {base}/videos/{id}[/content]. Checked against the Tokvi and Bailian docs 2026-11.
+# Wan 3.0: 2–30 s, aspect adaptive/16:9/4:3/1:1/3:4/9:16; billed by output resolution and seconds.
+[[model]]
+id = "wan3.0-video"
+family = "wan"
+protocol = "videos_json"
+capability = "video"
+modes = ["t2v", "i2v"]
+durations_s = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+aspects = ["16:9", "9:16", "1:1", "3:4", "4:3"]
+max_refs = 1
+p50_s = 180
+price = { unit = "second", value = 0.0 }
+quality_prior = { dialogue = 0.7, action = 0.7, camera = 0.7, vfx = 0.6, establishing = 0.7 }
+
+# Turbo tier, same capabilities as the standard one.
+[[model]]
+id = "wan3.0-video-prime"
+family = "wan"
+protocol = "videos_json"
+capability = "video"
+modes = ["t2v", "i2v"]
+durations_s = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+aspects = ["16:9", "9:16", "1:1", "3:4", "4:3"]
+max_refs = 1
+p50_s = 90
+price = { unit = "second", value = 0.0 }
+quality_prior = { dialogue = 0.7, action = 0.7, camera = 0.7, vfx = 0.6, establishing = 0.7 }
+
+# MiniMax-H3: 4–15 s, 768P; with a first frame the aspect follows the image.
+[[model]]
+id = "MiniMax-H3"
+family = "minimax"
+protocol = "videos_json"
+capability = "video"
+modes = ["t2v", "i2v"]
+durations_s = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+aspects = ["16:9", "9:16", "1:1", "3:4", "4:3"]
+max_refs = 1
+p50_s = 180
+price = { unit = "second", value = 0.0 }
+quality_prior = { dialogue = 0.7, action = 0.6, camera = 0.6, vfx = 0.6, establishing = 0.6 }
+
+# OpenAI image compatible (protocol openai_image, POST {base}/images/generations). Qwen Image 2.0: free width and height, total pixels 512²–2048²;
+# reference images (1–3) go through the input.messages extension.
+[[model]]
+id = "qwen-image-2.0-pro"
+family = "qwen-image"
+protocol = "openai_image"
+capability = "image"
+price = { unit = "image", value = 0.0 }
+

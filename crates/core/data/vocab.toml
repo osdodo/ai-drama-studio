@@ -1,0 +1,105 @@
+# Director's-language vocabulary. Keys are the English enum values in ShotSpec.
+# label: UI label; zh: aliases for parsing natural language; prompt_en: prompt phrase.
+# Iterate on camera language here, not in code.
+
+[size]
+els = { label = "大远景", zh = ["大远景", "极远景"], prompt_en = "extreme long shot, tiny figures in a vast environment" }
+ls  = { label = "远景", zh = ["远景", "全景"], prompt_en = "long shot, full body with surroundings" }
+mls = { label = "中远景", zh = ["中远景", "中全景"], prompt_en = "medium long shot, from the knees up" }
+ms  = { label = "中景", zh = ["中景"], prompt_en = "medium shot, from the waist up" }
+mcu = { label = "近景", zh = ["近景", "中近景"], prompt_en = "medium close-up, from the chest up" }
+cu  = { label = "特写", zh = ["特写"], prompt_en = "close-up on the face" }
+ecu = { label = "大特写", zh = ["大特写", "极特写"], prompt_en = "extreme close-up on a detail" }
+
+[angle_v]
+overhead = { label = "顶拍", zh = ["顶拍", "俯视顶拍", "鸟瞰"], prompt_en = "overhead top-down shot" }
+high     = { label = "俯拍", zh = ["俯拍", "高角度", "俯视"], prompt_en = "high-angle shot looking down at the subject" }
+eye      = { label = "平视", zh = ["平视", "平拍", "水平"], prompt_en = "eye-level shot" }
+low      = { label = "仰拍", zh = ["仰拍", "低角度", "仰视"], prompt_en = "low-angle shot looking up at the subject" }
+worm     = { label = "极低仰拍", zh = ["极低仰拍", "虫视"], prompt_en = "worm's-eye view from the ground" }
+
+[angle_h]
+front       = { label = "正面", zh = ["正面"], prompt_en = "front view" }
+front_left  = { label = "左前侧", zh = ["左前侧", "左前方"], prompt_en = "three-quarter view from front left" }
+left        = { label = "左侧", zh = ["左侧", "左侧面"], prompt_en = "left profile view" }
+back_left   = { label = "左后侧", zh = ["左后侧", "左后方"], prompt_en = "view from back left" }
+back        = { label = "背面", zh = ["背面", "背后", "背影"], prompt_en = "view from behind" }
+back_right  = { label = "右后侧", zh = ["右后侧", "右后方"], prompt_en = "view from back right" }
+right       = { label = "右侧", zh = ["右侧", "右侧面"], prompt_en = "right profile view" }
+front_right = { label = "右前侧", zh = ["右前侧", "右前方"], prompt_en = "three-quarter view from front right" }
+
+[lens]
+wide   = { label = "广角", zh = ["广角"], prompt_en = "wide-angle lens" }
+normal = { label = "标准", zh = ["标准镜头", "标准"], prompt_en = "normal lens" }
+tele   = { label = "长焦", zh = ["长焦"], prompt_en = "telephoto lens, compressed background, shallow depth of field" }
+
+[movement]
+static   = { label = "固定", zh = ["固定", "静止", "不动"], prompt_en = "static camera" }
+push_in  = { label = "推", zh = ["推", "推镜", "缓推", "推进"], prompt_en = "slow push in" }
+pull_out = { label = "拉", zh = ["拉", "拉镜", "拉远"], prompt_en = "slow pull out" }
+pan      = { label = "摇", zh = ["摇", "横摇", "摇镜"], prompt_en = "pan" }
+tilt     = { label = "俯仰", zh = ["俯仰", "竖摇"], prompt_en = "tilt" }
+dolly    = { label = "移", zh = ["移", "移镜", "轨道"], prompt_en = "dolly move" }
+truck    = { label = "横移", zh = ["横移"], prompt_en = "truck sideways" }
+crane    = { label = "升降", zh = ["升降", "摇臂"], prompt_en = "crane shot" }
+orbit    = { label = "环绕", zh = ["环绕", "环拍"], prompt_en = "orbit around the subject" }
+tracking = { label = "跟", zh = ["跟", "跟拍", "跟镜"], prompt_en = "tracking shot following the subject" }
+handheld = { label = "手持", zh = ["手持", "晃动"], prompt_en = "handheld camera" }
+zoom     = { label = "变焦", zh = ["变焦", "急推"], prompt_en = "zoom in" }
+
+[move_dir]
+left             = { label = "向左", zh = ["向左", "左"], prompt_en = "to the left" }
+right            = { label = "向右", zh = ["向右", "右"], prompt_en = "to the right" }
+up               = { label = "向上", zh = ["向上", "上"], prompt_en = "upward" }
+down             = { label = "向下", zh = ["向下", "下"], prompt_en = "downward" }
+forward          = { label = "向前", zh = ["向前", "前"], prompt_en = "forward" }
+backward         = { label = "向后", zh = ["向后", "后"], prompt_en = "backward" }
+clockwise        = { label = "顺时针", zh = ["顺时针"], prompt_en = "clockwise" }
+counterclockwise = { label = "逆时针", zh = ["逆时针"], prompt_en = "counterclockwise" }
+
+[move_speed]
+slow   = { label = "缓慢", zh = ["慢", "缓慢", "缓"], prompt_en = "slowly" }
+medium = { label = "适中", zh = ["适中", "中速"], prompt_en = "" }
+fast   = { label = "快速", zh = ["快", "快速", "急"], prompt_en = "quickly" }
+
+[composition]
+center   = { label = "居中", zh = ["居中", "中心构图"], prompt_en = "centered composition" }
+thirds   = { label = "三分", zh = ["三分", "三分法"], prompt_en = "rule of thirds" }
+symmetry = { label = "对称", zh = ["对称"], prompt_en = "symmetrical composition" }
+ots      = { label = "过肩", zh = ["过肩"], prompt_en = "over-the-shoulder shot" }
+pov      = { label = "主观", zh = ["主观", "第一人称"], prompt_en = "point-of-view shot" }
+two_shot = { label = "双人", zh = ["双人", "双人镜头"], prompt_en = "two-shot, both characters in frame" }
+
+[time_of_day]
+day   = { label = "日", zh = ["日", "白天"], prompt_en = "daytime, natural light" }
+night = { label = "夜", zh = ["夜", "夜晚", "晚上"], prompt_en = "night" }
+dawn  = { label = "晨", zh = ["晨", "清晨", "黎明"], prompt_en = "dawn, soft morning light" }
+dusk  = { label = "黄昏", zh = ["黄昏", "傍晚"], prompt_en = "dusk, warm low sunlight" }
+
+[beat]
+setup   = { label = "铺垫", zh = ["铺垫"], prompt_en = "" }
+build   = { label = "推进", zh = ["推进", "升级"], prompt_en = "" }
+turn    = { label = "转折", zh = ["转折", "反转"], prompt_en = "" }
+climax  = { label = "高潮", zh = ["高潮"], prompt_en = "" }
+release = { label = "回落", zh = ["回落", "收尾"], prompt_en = "" }
+
+[transition_in]
+cut      = { label = "切", zh = ["切", "直切"], prompt_en = "" }
+dissolve = { label = "叠化", zh = ["叠化", "溶解"], prompt_en = "" }
+match    = { label = "匹配剪辑", zh = ["匹配剪辑", "匹配"], prompt_en = "" }
+whip     = { label = "甩", zh = ["甩", "甩镜"], prompt_en = "" }
+fade     = { label = "淡入", zh = ["淡入", "渐显"], prompt_en = "" }
+
+[class]
+dialogue     = { label = "对白", zh = ["对白", "对话"], prompt_en = "" }
+action       = { label = "动作", zh = ["动作", "打斗"], prompt_en = "" }
+camera       = { label = "运镜", zh = ["运镜"], prompt_en = "" }
+vfx          = { label = "特效", zh = ["特效"], prompt_en = "" }
+establishing = { label = "空镜", zh = ["空镜", "建立镜头"], prompt_en = "" }
+
+[mode]
+i2v        = { label = "图生视频", zh = ["图生视频", "首帧"], prompt_en = "" }
+first_last = { label = "首尾帧", zh = ["首尾帧"], prompt_en = "" }
+multi_ref  = { label = "多参考图", zh = ["多参考图", "全能"], prompt_en = "" }
+t2v        = { label = "文生视频", zh = ["文生视频"], prompt_en = "" }
+motion_ref = { label = "表演参考", zh = ["表演参考", "动作参考"], prompt_en = "" }

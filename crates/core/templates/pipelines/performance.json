@@ -1,0 +1,11 @@
+{
+  "key": "performance",
+  "version": 1,
+  "applies_to": { "class": ["motion_ref"] },
+  "nodes": {
+    "frame": { "type": "keyframe" },
+    "frame_qa": { "type": "qa_gate", "in": { "media": ["frame", "image"] } },
+    "motion": { "type": "motion", "in": { "first": ["frame_qa", "passed"] } },
+    "motion_qa": { "type": "qa_gate", "in": { "media": ["motion", "video"] } }
+  }
+}

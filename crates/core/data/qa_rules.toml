@@ -1,0 +1,63 @@
+# QA rework rules. An issue that matches a rule (same check and media, severity at least min_severity) fails the output;
+# it is reworked per `actions`, and after max_attempts automatic reworks in one version lineage it goes to human review (then).
+# media：image | video | audio | *；severity：low | medium | high。
+# Project policy qa: off (no checks) | lenient (high only) | standard (default) | strict (threshold one level lower).
+# Supported actions: inpaint (for an image whose issue has a region, replace only that region; otherwise regenerate), regenerate (same model, new seed),
+# switch_model (video: try another model), review (send to review right away); anything else is treated as regenerate.
+# Automatic reworks in one run spend at most 30% of its budget (without a budget, of the estimate of the run's other jobs); beyond that they go to review.
+
+[[rule]]
+check = "anatomy"
+media = "*"
+min_severity = "high"
+actions = ["inpaint", "regenerate"]
+max_attempts = 2
+
+[[rule]]
+check = "artifact"
+media = "*"
+min_severity = "medium"
+actions = ["inpaint", "regenerate"]
+max_attempts = 2
+
+[[rule]]
+check = "character_consistency"
+media = "image"
+min_severity = "medium"
+actions = ["regenerate"]
+max_attempts = 2
+
+[[rule]]
+check = "character_consistency"
+media = "video"
+min_severity = "medium"
+actions = ["switch_model"]
+max_attempts = 2
+
+[[rule]]
+check = "spec_adherence"
+media = "*"
+min_severity = "high"
+actions = ["regenerate"]
+max_attempts = 1
+
+[[rule]]
+check = "motion"
+media = "video"
+min_severity = "medium"
+actions = ["switch_model"]
+max_attempts = 1
+
+[[rule]]
+check = "continuity"
+media = "video"
+min_severity = "high"
+actions = ["review"]
+max_attempts = 0
+
+[[rule]]
+check = "audio"
+media = "*"
+min_severity = "medium"
+actions = ["regenerate"]
+max_attempts = 1

@@ -1,0 +1,12 @@
+{
+  "key": "default",
+  "version": 2,
+  "applies_to": { "class": [] },
+  "nodes": {
+    "frame": { "type": "keyframe" },
+    "frame_qa": { "type": "qa_gate", "in": { "media": ["frame", "image"] } },
+    "video": { "type": "video", "in": { "first": ["frame_qa", "passed"] } },
+    "video_qa": { "type": "qa_gate", "in": { "media": ["video", "video"] } },
+    "voice": { "type": "tts" }
+  }
+}
